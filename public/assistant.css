@@ -1,0 +1,18 @@
+/* Assistant layout for the Agentify Wizard — dark accessible palette. */
+.assistant { margin-top: 48px; color: #f5f4f0; }
+.assistant-note { font-size: 0.85em; color: #8d9399; }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #14181d; --ns-fg: #f5f4f0; --ns-primary: #0055CC; --ns-accent: #8C681F;
+  --ns-border: #414B55; --ns-panelbg: #1a1f26; --ns-msgbg: #1a1f26; --ns-muted: #8d9399;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app .ns-inputbar input,
+#agent-app .ns-w-row input, #agent-app .ns-w-row select, #agent-app .ns-w-row textarea,
+#agent-app .ns-settings-body input, #agent-app .ns-settings-body select {
+  background: #232932; color: #f5f4f0; border: 1px solid #414B55;
+}
+#agent-app input::placeholder { color: #8d9399; }
+@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr; } }

@@ -1,0 +1,80 @@
+{
+  "brand": "Agentify Wizard Assistant",
+  "networks": [
+    {
+      "name": "wizard_assistant",
+      "front_man": "wizard_assistant",
+      "hocon": "./wizard_assistant.network.json",
+      "description": "Guides you through turning your website into an open agentic website: explains what the wizard found, reviews the action map, edits effect marks and generates the bundle.",
+      "tags": [
+        "agentified-website",
+        "agentify-wizard"
+      ],
+      "sample_queries": [
+        "What does the wizard do, and what happens on each step?",
+        "What actions did you find on my site, and what do the effect marks mean?",
+        "Make submit_form irreversible instead of read.",
+        "Can you deploy the bundle to my host for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wizard_assistant",
+    "front_man": "wizard_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0055CC"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wizard_assistant",
+        "front_man": "wizard_assistant",
+        "aliases": [
+          "wizard_assistant"
+        ],
+        "url": "wizard_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_wizard_state",
+      "get_inventory",
+      "get_action_map",
+      "get_generated_files",
+      "update_action_effect",
+      "generate_bundle"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "wizard_assistant",
+      "front_man": "wizard_assistant",
+      "aliases": [
+        "wizard_assistant"
+      ],
+      "url": "wizard_assistant"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

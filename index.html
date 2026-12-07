@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentify Wizard — turn your website into an open agentic website</title>
+    <meta name="description" content="Generate an open agentic website from your own: agent network, browser runtime, visitor BYOK. You approve every action." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- The wizard's own agent assistant. Runs in the visitor's browser on the
+         visitor's own LLM key. The wizard still works if it fails to load. -->
+    <link rel="stylesheet" href="/assistant.css" />
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Wizard</h2>
+      <p>Get guided through agentifying your site: what the wizard found, what each action mark means, and generating your bundle. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. The wizard still works without it.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>
